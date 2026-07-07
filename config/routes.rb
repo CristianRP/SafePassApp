@@ -5,6 +5,8 @@ Rails.application.routes.draw do
   get "/home", to: "pages#home"
   get "/about", to: "pages#about"
 
+  resources :entries
+
   root "pages#home"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
