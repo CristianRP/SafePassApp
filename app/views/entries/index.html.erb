@@ -6,11 +6,9 @@
   <div id="dashboard" class="card shadow-sm">
     <div class="entries-card">
       <div class="entries-card__sidebar">
-        <%= turbo_frame_tag "main-sidebar" do %>
-          <nav class="nav flex-column">
-            <%= render(@entries) %>
-          </nav>
-        <% end %>
+        <nav id="entries-list" class="nav flex-column">
+          <%= render(@entries) %>
+        </nav>
       </div>
       <div class="entries-card__main">
         <%= turbo_frame_tag 'main-dashboard' do %>
