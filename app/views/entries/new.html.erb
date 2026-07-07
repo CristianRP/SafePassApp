@@ -3,6 +3,16 @@
   <div class="col">
     <div class="card">
       <div class="card-body">
+        <% if @entry.errors.any? %>
+          <div id="error_explanation" class="alert alert-danger" role="alert">
+            <h5>Please fix the <%= pluralize(@entry.errors.count, 'error') %> below and try again.</h5>
+            <ul>
+              <% @entry.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
         <%= form_with model: @entry do |form| %>
           <div class="form-floating mb-3">
             <%= form.text_field :name, placeholder: "Name", class: "form-control" %>
