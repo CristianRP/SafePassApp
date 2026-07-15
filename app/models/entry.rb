@@ -7,6 +7,14 @@ class Entry < ApplicationRecord
   encrypts :username, deterministic: true
   encrypts :password
 
+  scope :search_name, ->(name) do
+    where(arel_table[:name].matches("%#{name}%")) if name.present?
+  end
+
+  def self.search(name)
+    search_name(name).order(name: :asc)
+  end
+
   private
     def url_must_be_valid
       unless url.include?("http" || "https")

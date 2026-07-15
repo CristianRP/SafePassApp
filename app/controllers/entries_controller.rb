@@ -3,7 +3,7 @@ class EntriesController < ApplicationController
   before_action :set_entry, only: %i[ show edit update destroy ]
 
   def index
-    @entries = current_user.entries.order(name: :asc)
+    @entries = current_user.entries.search(params[:name])
     @main_entry = @entries.first
   end
 
